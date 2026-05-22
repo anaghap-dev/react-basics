@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ultimate React Concepts Project</title>
+
+  <style>
+
+    /*
+    ======================================================
+    CSS IN REACT
+    ======================================================
+
+    React uses normal CSS.
+    JSX uses className="" instead of class=""
+    */
+
+    body{
+      font-family:Arial;
+      background:#f4f4f4;
+      padding:20px;
+    }
+
+    .container{
+      width:700px;
+      margin:auto;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.2);
+    }
+
+    .box{
+      border:1px solid #ccc;
+      padding:15px;
+      margin:15px 0;
+      border-radius:10px;
+    }
+
+    input{
+      padding:10px;
+      margin-right:10px;
+    }
+
+    button{
+      padding:10px;
+      margin:5px;
+      cursor:pointer;
+    }
+
+    .dark{
+      background:#222;
+      color:white;
+    }
+
+    .light{
+      background:white;
+      color:black;
+    }
+
+    ul{
+      list-style:none;
+      padding:0;
+    }
+
+    li{
+      padding:8px;
+      margin:5px 0;
+      background:#eee;
+      border-radius:5px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!--
+  React renders entire app here
+  -->
+  <div class="js-container"></div>
+
+  <!-- REACT LIBRARIES -->
+  <script src="https://unpkg.com/supersimpledev/react.js"></script>
+  <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+  <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+
+  <script type="text/babel">
+
+    /*
+    ======================================================
+    HOOKS
+    ======================================================
+
+    Hooks allow React features inside functions.
+
+    useState:
+    stores dynamic data.
+
+    useEffect:
+    runs side effects.
+    */
+
+    const {useState, useEffect} = React;
+
+
+
+    /*
+    ======================================================
+    COMPONENT
+    ======================================================
+
+    Reusable UI block.
+    */
+
+    function TodoItem(props){
+
+      /*
+      ======================================================
+      PROPS
+      ======================================================
+
+      Props send data into components.
+      */
+
+      const {
+        todo,
+        deleteTodo
+      } = props;
+
+      return(
+
+        /*
+        ======================================================
+        JSX
+        ======================================================
+
+        HTML inside JavaScript.
+        */
+
+        <li>
+
+          {todo.text}
+
+          <button
+            onClick={()=>{
+              deleteTodo(todo.id);
+            }}
+          >
+            Delete
+          </button>
+
+        </li>
+
+      );
+    }
+
+
+
+
+    /*
+    ======================================================
+    MAIN APP COMPONENT
+    ======================================================
+    */
+
+    function App(){
+
+
+
+      /*
+      ======================================================
+      STATE
+      ======================================================
+
+      State stores data that changes.
+
+      When state changes:
+      React re-renders UI automatically.
+      */
+
+      const [count, setCount] = useState(0);
+
+
+
+      /*
+      INPUT STATE
+      */
+
+      const [inputText, setInputText] = useState('');
+
+
+
+      /*
+      ARRAY STATE
+      */
+
+      const [todos, setTodos] = useState([
+
+        {
+          id:1,
+          text:'Learn React'
+        },
+
+        {
+          id:2,
+          text:'Build Projects'
+        }
+
+      ]);
+
+
+
+      /*
+      BOOLEAN STATE
+      */
+
+      const [darkMode, setDarkMode] = useState(false);
+
+
+
+      /*
+      CONDITIONAL RENDERING STATE
+      */
+
+      const [showMessage, setShowMessage] =
+        useState(true);
+
+
+
+
+      /*
+      ======================================================
+      useEffect
+      ======================================================
+
+      Runs after component renders.
+
+      Common uses:
+      - API calls
+      - localStorage
+      - timers
+      - fetching data
+      */
+
+      useEffect(()=>{
+
+        console.log('Component Rendered');
+
+      }, [count]);
+
+
+
+
+
+      /*
+      ======================================================
+      EVENT HANDLER
+      ======================================================
+
+      Runs when button clicked.
+      */
+
+      function increaseCount(){
+
+        /*
+        STATE UPDATE
+        */
+
+        setCount(count + 1);
+
+      }
+
+
+
+
+      /*
+      ======================================================
+      ADD TODO FUNCTION
+      ======================================================
+      */
+
+      function addTodo(){
+
+        /*
+        VALIDATION
+        */
+
+        if(inputText.trim() === ''){
+          return;
+        }
+
+
+
+        /*
+        OBJECT
+        */
+
+        const newTodo = {
+
+          id: Date.now(),
+          text: inputText
+
+        };
+
+
+
+        /*
+        ======================================================
+        SPREAD OPERATOR
+        ======================================================
+
+        Copies old array items.
+
+        Without spread:
+        old todos disappear.
+        */
+
+        setTodos([
+
+          ...todos,
+
+          newTodo
+
+        ]);
+
+
+
+        /*
+        CLEAR INPUT
+        */
+
+        setInputText('');
+
+      }
+
+
+
+
+
+      /*
+      DELETE FUNCTION
+      */
+
+      function deleteTodo(id){
+
+        /*
+        ======================================================
+        FILTER
+        ======================================================
+
+        Creates new array without deleted item.
+        */
+
+        const updatedTodos =
+          todos.filter((todo)=>{
+
+            return todo.id !== id;
+
+          });
+
+        setTodos(updatedTodos);
+
+      }
+
+
+
+
+      /*
+      ======================================================
+      DERIVED VALUES
+      ======================================================
+
+      Values calculated from state.
+      */
+
+      const totalTodos = todos.length;
+
+
+
+
+      /*
+      ======================================================
+      RENDER UI
+      ======================================================
+      */
+
+      return(
+
+        /*
+        ======================================================
+        DYNAMIC CLASSNAME
+        ======================================================
+        */
+
+        <div
+          className={`
+            container
+            ${darkMode ? 'dark' : 'light'}
+          `}
+        >
+
+          <h1>
+            Ultimate React Concepts Project
+          </h1>
+
+
+
+          {/* ======================================================
+              COUNTER
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>1. State + Events</h2>
+
+            <p>
+              Count: {count}
+            </p>
+
+            <button onClick={increaseCount}>
+              Increase
+            </button>
+
+          </div>
+
+
+
+
+          {/* ======================================================
+              INPUT + CONTROLLED COMPONENT
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>2. Controlled Input</h2>
+
+            <input
+
+              /*
+              Controlled component.
+              Input value controlled by React state.
+              */
+
+              value={inputText}
+
+
+
+              /*
+              onChange Event
+              */
+
+              onChange={(event)=>{
+
+                /*
+                event.target.value
+                gets typed text.
+                */
+
+                setInputText(event.target.value);
+
+              }}
+
+
+
+              /*
+              Keyboard Event
+              */
+
+              onKeyDown={(event)=>{
+
+                if(event.key === 'Enter'){
+                  addTodo();
+                }
+
+              }}
+
+              placeholder="Enter todo"
+            />
+
+            <button onClick={addTodo}>
+              Add Todo
+            </button>
+
+          </div>
+
+
+
+
+
+          {/* ======================================================
+              CONDITIONAL RENDERING
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>3. Conditional Rendering</h2>
+
+            <button
+              onClick={()=>{
+
+                /*
+                Toggle boolean state
+                */
+
+                setShowMessage(!showMessage);
+
+              }}
+            >
+              Toggle Message
+            </button>
+
+
+
+            {/*
+            Render only if true
+            */}
+
+            {showMessage && (
+
+              <p>
+                Hello React Developer
+              </p>
+
+            )}
+
+          </div>
+
+
+
+
+
+          {/* ======================================================
+              ARRAY MAP()
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>4. Rendering Lists with map()</h2>
+
+            <p>
+              Total Todos: {totalTodos}
+            </p>
+
+            <ul>
+
+              {/*
+              map() converts array → JSX
+              */}
+
+              {todos.map((todo)=>{
+
+                return(
+
+                  <TodoItem
+
+                    /*
+                    KEY PROP
+                    Important for lists.
+                    */
+
+                    key={todo.id}
+
+                    /*
+                    Passing props
+                    */
+
+                    todo={todo}
+
+                    deleteTodo={deleteTodo}
+
+                  />
+
+                );
+
+              })}
+
+            </ul>
+
+          </div>
+
+
+
+
+
+          {/* ======================================================
+              DARK MODE
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>5. Dynamic Styling</h2>
+
+            <button
+
+              onClick={()=>{
+
+                setDarkMode(!darkMode);
+
+              }}
+
+            >
+              Toggle Theme
+            </button>
+
+          </div>
+
+
+
+
+
+          {/* ======================================================
+              ASYNC JAVASCRIPT
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>6. Async Behavior</h2>
+
+            <button
+
+              onClick={()=>{
+
+                setTimeout(()=>{
+
+                  alert('Async Code Executed');
+
+                },1000);
+
+              }}
+
+            >
+              Run Async Task
+            </button>
+
+          </div>
+
+
+
+
+
+          {/* ======================================================
+              JAVASCRIPT EXPRESSIONS
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>7. JavaScript Inside JSX</h2>
+
+            <p>
+              Random Number:
+              {Math.floor(Math.random() * 100)}
+            </p>
+
+            <p>
+              Current Time:
+              {new Date().toLocaleTimeString()}
+            </p>
+
+          </div>
+
+
+
+
+
+          {/* ======================================================
+              TERNARY OPERATOR
+          ====================================================== */}
+
+          <div className="box">
+
+            <h2>8. Ternary Operator</h2>
+
+            <p>
+
+              {
+                darkMode
+                ? 'Dark Mode Active'
+                : 'Light Mode Active'
+              }
+
+            </p>
+
+          </div>
+
+        </div>
+      );
+    }
+
+
+
+
+    /*
+    ======================================================
+    REACT RENDERING
+    ======================================================
+
+    Inject React app into DOM.
+    */
+
+    const container =
+      document.querySelector('.js-container');
+
+    ReactDOM
+      .createRoot(container)
+      .render(<App />);
+
+  </script>
+
+</body>
+</html>
